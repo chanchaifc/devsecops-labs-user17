@@ -14,7 +14,7 @@ pipeline {
   }
   stages {
     stage('Init')     { steps { dir('lab4-iac') { sh 'terraform init -input=false' } } }
-    stage('IaC Scan') { steps { sh 'checkov -d lab4-iac --framework terraform --compact --check CKV_AZURE_10, CKV_AZURE_190, CKV_AZURE_59' } }
+    stage('IaC Scan') { steps { sh 'checkov -d lab4-iac --framework terraform --compact --check CKV_AZURE_10,CKV_AZURE_190,CKV_AZURE_59' } }
     stage('Plan')     
     { 
         steps 
